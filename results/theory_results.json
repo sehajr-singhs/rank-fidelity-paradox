@@ -1,0 +1,210 @@
+{
+  "formal_model": {
+    "certificate": "C(f) = T(f) + S(f), S(f) >= 0",
+    "key_result": "Rank fidelity depends on Var(S)/Var(T), not on family dimension per se",
+    "transition_at": "Var(S)/Var(T) \u2248 1",
+    "predictive_formula": "g(r) = 1 - 0.544 * tanh(0.218 * ln(r))",
+    "calibrated_alpha": 0.2176133310572269,
+    "calibrated_beta": 0.5437448251068094
+  },
+  "simulation": [
+    {
+      "slack_ratio": 0.01,
+      "rho_indep_mean": 0.997470006750169,
+      "rho_indep_std": 0.00045868104319173215,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9992201005025128,
+      "rho_mixed_std": 0.00015549300462920526
+    },
+    {
+      "slack_ratio": 0.016237767391887217,
+      "rho_indep_mean": 0.9961873246831172,
+      "rho_indep_std": 0.0007625274786159318,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9988786019650493,
+      "rho_mixed_std": 0.00023915906404973708
+    },
+    {
+      "slack_ratio": 0.026366508987303583,
+      "rho_indep_mean": 0.9939685292132304,
+      "rho_indep_std": 0.0012262387246090066,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9982061051526289,
+      "rho_mixed_std": 0.0003504022424440682
+    },
+    {
+      "slack_ratio": 0.04281332398719394,
+      "rho_indep_mean": 0.9905715142878573,
+      "rho_indep_std": 0.0017330343277101876,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9973317632940826,
+      "rho_mixed_std": 0.0004938009800699115
+    },
+    {
+      "slack_ratio": 0.06951927961775606,
+      "rho_indep_mean": 0.9850751968799222,
+      "rho_indep_std": 0.0024788314800596963,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.995705452636316,
+      "rho_mixed_std": 0.0007982922206342739
+    },
+    {
+      "slack_ratio": 0.11288378916846889,
+      "rho_indep_mean": 0.9768297907447687,
+      "rho_indep_std": 0.0043588873845497094,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9936863121578041,
+      "rho_mixed_std": 0.0011214713140376528
+    },
+    {
+      "slack_ratio": 0.18329807108324356,
+      "rho_indep_mean": 0.9636155403885098,
+      "rho_indep_std": 0.006952406311484256,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9898144753618842,
+      "rho_mixed_std": 0.002203334855007288
+    },
+    {
+      "slack_ratio": 0.29763514416313175,
+      "rho_indep_mean": 0.9454477161929049,
+      "rho_indep_std": 0.009973814452864278,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9833679741993551,
+      "rho_mixed_std": 0.0030658396575270505
+    },
+    {
+      "slack_ratio": 0.4832930238571752,
+      "rho_indep_mean": 0.9143784294607366,
+      "rho_indep_std": 0.01500622107003953,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9719293182329559,
+      "rho_mixed_std": 0.005904376556499219
+    },
+    {
+      "slack_ratio": 0.7847599703514611,
+      "rho_indep_mean": 0.8718165754143854,
+      "rho_indep_std": 0.024105874256850783,
+      "rho_prop_mean": 1.0,
+      "rho_prop_std": 0.0,
+      "rho_mixed_mean": 0.9502985674641867,
+      "rho_mixed_std": 0.010245793614827
+    },
+    {
+      "slack_ratio": 1.2742749857031335,
+      "rho_indep_mean": 0.8166806570164256,
+      "rho_indep_std": 0.025789841815213713,
+      "rho_prop_mean": 0.6532712217805446,
+      "rho_prop_std": 0.06350874764560727,
+      "rho_mixed_mean": 0.89916786919673,
+      "rho_mixed_std": 0.021031984234362592
+    },
+    {
+      "slack_ratio": 2.06913808111479,
+      "rho_indep_mean": 0.7417705242631069,
+      "rho_indep_std": 0.03428536020448289,
+      "rho_prop_mean": 0.47577589439736,
+      "rho_prop_std": 0.07460130774596063,
+      "rho_mixed_mean": 0.7603530488262209,
+      "rho_mixed_std": 0.03654256347851201
+    },
+    {
+      "slack_ratio": 3.359818286283781,
+      "rho_indep_mean": 0.6561208130203255,
+      "rho_indep_std": 0.04538988664217745,
+      "rho_prop_mean": 0.31698774469361735,
+      "rho_prop_std": 0.0957487368712942,
+      "rho_mixed_mean": 0.5596050701267533,
+      "rho_mixed_std": 0.06932881052973594
+    },
+    {
+      "slack_ratio": 5.455594781168514,
+      "rho_indep_mean": 0.59046384159604,
+      "rho_indep_std": 0.04632665851965508,
+      "rho_prop_mean": 0.20285508137703442,
+      "rho_prop_std": 0.10101415938588665,
+      "rho_mixed_mean": 0.3787887797194931,
+      "rho_mixed_std": 0.08420647424677304
+    },
+    {
+      "slack_ratio": 8.858667904100823,
+      "rho_indep_mean": 0.5049764044101103,
+      "rho_indep_std": 0.06743404068852532,
+      "rho_prop_mean": 0.11236636915922901,
+      "rho_prop_std": 0.08958282791586564,
+      "rho_mixed_mean": 0.23123384084602117,
+      "rho_mixed_std": 0.08405511035522738
+    },
+    {
+      "slack_ratio": 14.38449888287663,
+      "rho_indep_mean": 0.40272109802745076,
+      "rho_indep_std": 0.06582360680103111,
+      "rho_prop_mean": 0.07166876171904299,
+      "rho_prop_std": 0.09705379809869999,
+      "rho_mixed_mean": 0.1491341483537089,
+      "rho_mixed_std": 0.09093688870217352
+    },
+    {
+      "slack_ratio": 23.357214690901213,
+      "rho_indep_mean": 0.34508071701792553,
+      "rho_indep_std": 0.06595003907550946,
+      "rho_prop_mean": 0.03277326933173329,
+      "rho_prop_std": 0.1023336683564669,
+      "rho_mixed_mean": 0.0807022275556889,
+      "rho_mixed_std": 0.10100448929972194
+    },
+    {
+      "slack_ratio": 37.92690190732246,
+      "rho_indep_mean": 0.27097583439585987,
+      "rho_indep_std": 0.07092361264574787,
+      "rho_prop_mean": 0.014262296557413939,
+      "rho_prop_std": 0.08651586258549485,
+      "rho_mixed_mean": 0.04291574289357234,
+      "rho_mixed_std": 0.08502137167630437
+    },
+    {
+      "slack_ratio": 61.584821106602604,
+      "rho_indep_mean": 0.23110624765619142,
+      "rho_indep_std": 0.0700522586640447,
+      "rho_prop_mean": 0.004668326708167706,
+      "rho_prop_std": 0.0836013951743415,
+      "rho_mixed_mean": 0.02218054451361284,
+      "rho_mixed_std": 0.0829664100698756
+    },
+    {
+      "slack_ratio": 100.0,
+      "rho_indep_mean": 0.16346865671641794,
+      "rho_indep_std": 0.07690204498971454,
+      "rho_prop_mean": -0.008254886372159305,
+      "rho_prop_std": 0.09777204766459698,
+      "rho_mixed_mean": 0.002836600915022878,
+      "rho_mixed_std": 0.09660343266950527
+    }
+  ],
+  "empirical_predictions": {
+    "polynomial": {
+      "predicted_ratio": 1.5,
+      "observed_rho": 0.531
+    },
+    "robustness": {
+      "predicted_ratio": 1.2,
+      "observed_rho": 0.585
+    },
+    "amg_scalar": {
+      "predicted_ratio": 0.01,
+      "observed_rho": 1.0
+    },
+    "amg_diag": {
+      "predicted_ratio": 1.0,
+      "observed_rho": 0.67
+    }
+  }
+}

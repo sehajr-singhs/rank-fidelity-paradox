@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rank-fidelity"
+version = "0.1.0"
+description = "When is it safe to optimise against a certificate? Rank fidelity and the slack-ratio phase transition."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sehaj Singh" }]
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+]
+
+[project.scripts]
+rank-fidelity = "rank_fidelity.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rank_fidelity*"]

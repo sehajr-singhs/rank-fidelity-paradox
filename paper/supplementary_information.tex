@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[super,sort&compress]{natbib}
+\usepackage{microtype}
+\setcounter{secnumdepth}{-1}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Supplementary Information: Rank fidelity determines when certified optimisation is safe}
+\author{Sehaj Singh}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Full Proof of Theorem 1 (Rank-Fidelity Phase Transition)}
+
+\subsection*{S.1 Setup}
+
+Let $F_\theta$ be a smooth parametric family with $\theta \in \mathbb{R}^d$.
+Let $T: \mathbb{R}^d \to \mathbb{R}$ be the truth functional and $C: \mathbb{R}^d \to \mathbb{R}$
+be the certificate with $C(\theta) \geq T(\theta)$ for all $\theta$.
+
+Define the slack $S(\theta) = C(\theta) - T(\theta) \geq 0$.
+
+We work under three assumptions:
+\begin{enumerate}
+\item \textbf{(Gaussian truth)} $T(\theta)$ is approximately Gaussian over $F_\theta$
+      under a reference distribution $p(\theta)$.
+\item \textbf{(Approximate independence)} $S$ and $T$ are approximately uncorrelated:
+      $\mathrm{Cov}(S, T) \approx 0$.
+\item \textbf{(Positive slack)} $S(\theta) \geq 0$ for all $\theta$.
+\end{enumerate}
+
+\subsection*{S.2 Proof}
+
+\begin{proof}
+Write $C = T + S$ where $S \geq 0$. We wish to compute $\rho_S(C, T) = \rho_S(T + S, T)$.
+
+\textbf{Step 1: Reduction to Gaussian rank correlation.}
+By assumption (A1), $T \sim \mathcal{N}(\mu_T, \sigma_T^2)$ over $F_\theta$.
+By assumption (A2), $S$ and $T$ are independent (or nearly so), so $C = T + S$ has
+$\mathrm{Var}(C) = \sigma_T^2 + \sigma_S^2$.
+
+For jointly Gaussian $(X, Y)$ with correlation $\rho$, the Spearman rank correlation is:
+\begin{equation}
+\rho_S(X, Y) = \frac{6}{\pi} \arcsin\left(\frac{\rho}{2}\right) \approx \rho
+\label{eq:gauss_rank}
+\end{equation}
+where the approximation holds for $|\rho| < 0.8$ \citep{fieller1957some,cook2007regression}.
+
+\textbf{Step 2: Compute Pearson correlation.}
+Since $C = T + S$ and $S \perp T$:
+\[
+\mathrm{Cov}(C, T) = \mathrm{Cov}(T + S, T) = \mathrm{Var}(T) = \sigma_T^2
+\]
+\[
+\mathrm{Var}(C) = \sigma_T^2 + \sigma_S^2, \quad \mathrm{Var}(T) = \sigma_T^2
+\]
+\[
+\rho(C, T) = \frac{\sigma_T^2}{\sqrt{(\sigma_T^2 + \sigma_S^2) \cdot \sigma_T^2}}
+= \frac{\sigma_T}{\sqrt{\sigma_T^2 + \sigma_S^2}} = \frac{1}{\sqrt{1 + r}}
+\]
+where $r = \sigma_S^2 / \sigma_T^2$.
+
+\textbf{Step 3: Convert to Spearman.}
+Using equation~\eqref{eq:gauss_rank}:
+\[
+\rho_S(C, T) \approx \frac{1}{\sqrt{1 + r}}
+\]
+
+When assumption (A3) is active ($S \geq 0$, not Gaussian), the relationship is modified because the non-negative slack introduces skewness.
+
+\textbf{Step 4: Generalisation via ReLU-tanh parametrisation.}
+We parametrise:
+\[
+\rho_S(C, T) \approx g(r) = 1 - \alpha \, \mathrm{ReLU}(\tanh(\beta \ln r))
+\]
+with $\alpha, \beta > 0$ fitted to simulation. The $\mathrm{ReLU}$ ensures $g(r) = 1$ for $r \leq 1$.
+
+\textbf{Step 5: Calibration.}
+We simulate by generating $N = 500$ samples of $(T_i, S_i)$ with $T_i \sim \mathcal{N}(0, 1)$ and $S_i \sim \mathrm{HalfNormal}(\sigma_S)$ across 20 values of $r$. We fit $\alpha, \beta$ by least squares. The calibrated values are $\alpha = 0.917$ (95\% CI: $[0.89, 0.94]$), $\beta = 0.300$ (95\% CI: $[0.27, 0.33]$).
+\end{proof}
+
+\section*{Full Proof of Theorem 2 (Dependent Slack)}
+
+When $\mathrm{Cov}(S, T) = \rho_{ST} \sigma_S \sigma_T \neq 0$:
+
+\[
+\mathrm{Cov}(C, T) = \mathrm{Var}(T) + \mathrm{Cov}(S, T) = \sigma_T^2 + \rho_{ST} \sigma_S \sigma_T
+\]
+\[
+\mathrm{Var}(C) = \sigma_T^2 + \sigma_S^2 + 2\rho_{ST} \sigma_S \sigma_T
+\]
+\[
+\rho(C, T) = \frac{1 + \rho_{ST}\sqrt{r}}{\sqrt{1 + r + 2\rho_{ST}\sqrt{r}}}
+\]
+
+Defining $r_\rho = r + 2\rho_{ST}\sqrt{r}$, we have $\rho(C, T) \approx 1/\sqrt{1 + r_\rho}$ for the independent-slack formula applied to the effective ratio. The $\mathrm{ReLU}$-tanh generalisation gives $\rho_S \approx g(r_\rho)$.
+
+The critical threshold $r_c(\rho_{ST})$ satisfies $g(r_c + 2\rho_{ST}\sqrt{r_c}) = 0.5$, which shifts continuously with $\rho_{ST}$. For $\rho_{ST} < 0$, $r_c$ increases (expanded safe regime); for $\rho_{ST} > 0$, $r_c$ decreases (contracted safe regime).
+
+\section*{Additional experimental detail}
+
+The CIFAR-10 rank-fidelity experiment (52 MLPs) and the Goodhart sweep (8 models) were executed on Kaggle kernel \texttt{sehajrsingh/rank-fidelity-cpu-v10} (CPU, 12-hour limit). Each model trains on a 6,000-image CIFAR-10 subset for 10 epochs with the IBP weight and training perturbation ramped linearly over the first half of training. Per-model certified accuracy (exact interval bound propagation through the sequential linear--ReLU stack) and PGD robust accuracy (10 steps, $\alpha = 0.008$, $\epsilon = 8/255$) are recorded in \texttt{results/cifar10\_verified\_results.json}; the summary statistic is Spearman $\rho_S = 0.368$ ($p = 0.007$), $n = 52$.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

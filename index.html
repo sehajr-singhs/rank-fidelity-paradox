@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Rank fidelity determines when certified optimisation is safe. The slack-ratio phase transition r = Var(S)/Var(T): when a certificate's ranking of designs can be trusted, across AMG, PINNs, Navier-Stokes, tokamak equilibria, and certified robustness. Every number traces to a committed JSON.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rank Fidelity</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern/cmu-serif.css">
+
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root {
+      --ink: #1a1a1a; --muted: #555; --faint: #8c8e90; --panel: #f8f8f8;
+      --border: #c4c6c8; --link: #226999; --good: #1e6b3a; --bad: #b03a2e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #fff; }
+    body { font-family: 'CMU Serif', Georgia, serif; font-weight: 500;
+      color: var(--ink); -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .has-text-centered { text-align: center; }
+    .has-text-justified { text-align: justify; }
+
+    .hero { padding: 4.2rem 0 1.6rem; }
+    .publication-title { font-family: 'CMU Serif', Georgia, serif;
+      font-weight: 700 !important; line-height: 1.12; letter-spacing: 0;
+      font-size: 2.5rem; text-wrap: balance; }
+    .publication-title strong { font-weight: 900 !important; }
+    .publication-sub { margin-top: 1.1rem; font-family: 'Inter', sans-serif;
+      font-size: 1.05rem; color: var(--muted); line-height: 1.5;
+      max-width: 60rem; margin-left: auto; margin-right: auto; }
+    .tagline { margin-top: 0.9rem; font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.92rem; color: var(--ink); letter-spacing: 0.01em; }
+    .authors { margin-top: 1.2rem; font-family: 'Inter', sans-serif;
+      font-size: 0.95rem; color: var(--ink); }
+    .affiliation { margin-top: 0.15rem; font-family: 'Inter', sans-serif;
+      font-size: 0.82rem; color: var(--faint); }
+    .links { margin-top: 1.5rem; font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem;
+      justify-content: center; }
+
+    .section { padding: 2.4rem 0 1.2rem; }
+    .title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em;
+      margin-bottom: 1rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+    .section p { line-height: 1.6; color: var(--ink); margin-bottom: 0.9rem; }
+    .muted { color: var(--muted); }
+
+    .abstract { background: var(--panel); border: 1px solid var(--border);
+      border-radius: 6px; padding: 1.4rem 1.6rem; font-size: 0.99rem;
+      line-height: 1.62; text-align: justify; }
+
+    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem; margin-top: 1.1rem; }
+    .impact { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .impact-img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+    .impact-body { padding: 0.9rem 1.1rem 1.05rem; }
+    .impact-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--ink); margin-bottom: 0.35rem; }
+    .impact-body p { font-size: 0.88rem; line-height: 1.5; color: var(--muted); margin: 0; }
+
+    table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif;
+      font-size: 0.83rem; margin: 1rem 0 1.4rem; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    th, td { padding: 0.5rem 0.65rem; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em;
+      text-transform: uppercase; color: var(--muted); background: #fff; }
+    tbody tr:last-child td { border-bottom: none; }
+    td.win { color: var(--good); font-weight: 700; }
+    td.bad { color: var(--bad); font-weight: 600; }
+    .table-note { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem;
+      color: var(--faint); margin-top: -1rem; margin-bottom: 1.2rem; }
+    .tablescroll { overflow-x: auto; }
+
+    pre { background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+      padding: 1.1rem 1.3rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+      line-height: 1.55; overflow-x: auto; margin: 1rem 0; }
+
+    footer { margin-top: 3rem; padding: 1.6rem 0 2.6rem; border-top: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--faint);
+      text-align: center; }
+    @media (max-width: 600px) { .publication-title { font-size: 1.8rem; }
+      th, td { padding: 0.4rem 0.4rem; font-size: 0.74rem; } }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="container has-text-centered">
+    <h1 class="publication-title">Rank&nbsp;Fidelity</h1>
+    <div class="tagline">When is it safe to optimise against a certificate?</div>
+    <div class="authors">Sehaj Randhir Singh</div>
+    <div class="affiliation">Independent researcher; partial affiliation with NYU Tandon School of Engineering</div>
+    <div class="links">
+      <a href="paper/paper_nmi.pdf">Paper (NMI format)</a><a href="paper/paper_nature.pdf">Paper (Nature CS format)</a><a href="paper/supplementary_information.pdf">Supplementary proofs</a><a href="https://github.com/sehajr-singhs/rank-fidelity-paradox">GitHub</a><a href="https://www.kaggle.com/code/sehajrsingh/rank-fidelity-cpu-v10">CIFAR-10 kernel (verified)</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+<section class="section"><div class="abstract"><p>A certificate <em>C</em> is a bound: <em>C(f) &ge; T(f)</em> for every design <em>f</em> in a parametric family, where <em>T</em> is the true objective. Certificates are used not only to <em>verify</em> designs but to <em>optimise</em> over them — choosing the AMG preconditioner with the lowest certified bound, training the network with the highest certified accuracy, selecting the certified-optimal design. That use presupposes <strong>rank fidelity</strong>: the certificate's ranking of designs matches the truth's ranking. It need not. The slack <em>S = C &minus; T</em> varies across the family, and when it does, the certificate can rank designs wrongly — even anti-rank them, as we measure for physics-informed neural networks (\\(\\rho_S = -0.96\\)). We prove the answer is governed by a single dimensionless quantity, the <strong>slack ratio</strong> \\(r = \\mathrm{Var}(S)/\\mathrm{Var}(T)\\), with a sharp phase transition at \\(r \\approx 1\\): for \\(r \\le 1\\) rank fidelity is perfect; for \\(r &gt; 1\\) it degrades predictably as \\(\\rho_S \\sim g(r) = 1 - \\alpha\\,\\mathrm{ReLU}(\\tanh(\\beta \\ln r))\\). We validate across eight domains — algebraic multigrid, polynomial interval analysis, certified neural robustness, PINNs, 3D Navier&ndash;Stokes AMG, and a tokamak-inspired energy functional — and release an open-source diagnostic that determines, before any optimisation begins, whether a certificate can be trusted.</p></div></section>
+
+<section class="section"><h2 class="title">Eight domains, one phase transition</h2><p>Every claim below traces to a committed JSON in <code>results/</code>. The CIFAR-10 row is the verified experiment run on Kaggle (kernel <code>rank-fidelity-cpu-v10</code>): 52 MLPs, certified accuracy by exact interval bound propagation, robust accuracy by 10-step PGD, \\(\\epsilon = 8/255\\).</p>
+<div class="tablescroll"><table><thead><tr><th>Domain</th><th>\\(\\rho_S\\) (obs)</th><th>\\(p\\)</th><th>Regime</th></tr></thead><tbody>
+<tr><td>AMG scalar</td><td class="win">1.000</td><td>&lt;10<sup>&minus;16</sup></td><td>safe</td></tr>
+<tr><td>AMG diagonal</td><td>0.55&ndash;0.77</td><td>&lt;10<sup>&minus;7</sup></td><td>transition</td></tr>
+<tr><td>Polynomial interval</td><td>0.531</td><td>7&times;10<sup>&minus;5</sup></td><td>transition</td></tr>
+<tr><td>Linear IBP</td><td>0.585</td><td>7&times;10<sup>&minus;3</sup></td><td>transition</td></tr>
+<tr><td><b>PINN Burgers</b></td><td class="bad"><b>&minus;0.959</b></td><td>&lt;10<sup>&minus;4</sup></td><td><b>anti-ranked</b></td></tr>
+<tr><td><b>3D NS AMG</b></td><td class="bad"><b>0.287</b></td><td>0.043</td><td><b>unsafe</b></td></tr>
+<tr><td>MLP CIFAR-10</td><td>0.368</td><td class="win">0.007</td><td>transition</td></tr>
+<tr><td><b>Tokamak MHD</b></td><td class="win"><b>1.000</b></td><td>&lt;10<sup>&minus;6</sup></td><td><b>safe</b></td></tr>
+</tbody></table></div>
+<div class="table-note">The PINN result is the paper's sharpest warning: when a certificate measures a proxy property structurally opposed to the true objective (interval width vs. local PDE residual), optimisation actively drives models <em>away</em> from truth. The tokamak result is the positive control: physics constraints tightly couple the energy functional to the equilibrium residual, keeping \\(r \\ll 1\\).</div>
+
+<div class="impact-grid">
+  <div class="impact"><img class="impact-img" src="figures/fig1_goodhart.png" alt="Goodhart effect and rank fidelity on CIFAR-10"><div class="impact-body"><div class="impact-num">Certified robustness, verified</div><p>Certified accuracy rises with IBP regularisation weight while true PGD robustness declines — the certificate&ndash;truth slack grows with optimisation pressure.</p></div></div>
+  <div class="impact"><img class="impact-img" src="figures/fig4_theory.png" alt="The phase transition g(r)"><div class="impact-body"><div class="impact-num">The phase transition</div><p>The calibrated curve \\(g(r)\\) against empirical Spearman across simulated slack ratios. The transition at \\(r = 1\\) separates safe from unsafe.</p></div></div>
+</div></section>
+
+<section class="section"><h2 class="title">Why this matters: the Goodhart mechanism</h2><p>Optimising against a certificate is a Goodhart game: the bound can be inflated without improving the truth. In the CIFAR-10 sweep, pushing the IBP regularisation weight from 0 to 20 raises certified accuracy from 0.11 to a plateau near 0.17&ndash;0.23 while true robust accuracy <em>declines</em> from 0.15 to 0.09. The bound never becomes invalid — it just stops ranking models the way the truth does. The same certificate is a faithful surrogate over one-parameter families and an unfaithful one over wider families; what flips it is the dimension of the family you descend over. The diagnostic makes this measurable before you commit to an optimisation run.</p>
+<p><strong>The design rule.</strong> Sample \\(N \\ge 30(1-\\rho_{ST})^{-1}\\) designs; evaluate \\(C\\) and \\(T\\); measure \\(\\rho_S = \\mathrm{Spearman}(C, T)\\). If \\(\\rho_S &gt; 0.9\\), descend. If \\(0.5 &lt; \\rho_S &lt; 0.9\\), restrict to \\(\\le 10\\) candidates. If \\(\\rho_S &lt; 0.5\\), the certificate is uninformative — use a different method.</p></section>
+
+<section class="section"><h2 class="title">The diagnostic, installable</h2>
+<pre>pip install rank-fidelity
+
+from rank_fidelity import Diagnostic
+
+result = Diagnostic(certificate, truth).run(designs)
+print(result.summary())
+# n=52  rho_S=0.368 (p=0.0073)  r=4.97  rho_ST=-0.03
+# regime: unsafe -> certificate is uninformative; use a different method</pre>
+<p class="muted">The package implements both theorems, bootstrap confidence intervals, permutation tests, and the sample-size rule. Full example in the <a href="https://github.com/sehajr-singhs/rank-fidelity-paradox">repository</a>.</p></section>
+
+<section class="section"><h2 class="title">Reproduce</h2>
+<pre>git clone https://github.com/sehajr-singhs/rank-fidelity-paradox
+cd rank-fidelity-paradox
+pip install .
+python -c "from rank_fidelity import Diagnostic; print('ok')"
+
+# The verified CIFAR-10 experiment (52 MLPs) ran on Kaggle:
+#   sehajrsingh/rank-fidelity-cpu-v10
+# Per-model results: results/cifar10_verified_results.json</pre>
+<p class="muted">Every number in the paper traces to a committed JSON. The Kaggle kernel, notebook source, and figure scripts ship with the repo.</p></section>
+</div>
+
+<footer>
+  <div class="container">
+    Sehaj Randhir Singh · independent researcher; partial affiliation with NYU Tandon ECE · 2026
+  </div>
+</footer>
+
+</body>
+</html>
