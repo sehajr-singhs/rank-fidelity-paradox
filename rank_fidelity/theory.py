@@ -9,13 +9,79 @@ is r_rho = r + 2 * rho_ST * sqrt(r) and rho_S ~ g(r_rho).
 from __future__ import annotations
 
 import numpy as np
+from scipy.special import erf
+from scipy.integrate import quad as _quad
 
-# Calibrated parameters (Methods M.6: 20-point simulation, N = 500/point).
-ALPHA = 0.917
-BETA = 0.300
+
+# Analytical calibration: exact projection of the closed-form Spearman curve
+# (T ~ N(0,1), S ~ HalfNormal, Gauss-Hermite to ~1e-10) onto g(r).
+# See theory_upgrade.py and theory_results.json.
+ALPHA = 0.812
+BETA = 0.609
+KAPPA = 2.14  # asymptotic constant rho_S ~ kappa / sqrt(r)
+_SQRT2 = np.sqrt(2.0)
 
 
 def slack_ratio(slack: np.ndarray, truth: np.ndarray) -> float:
+    """r = Var(S)/Var(T) estimated from paired samples of slack and truth."""
+    slack = np.asarray(slack, dtype=float)
+    truth = np.asarray(truth, dtype=float)
+    var_t = np.var(truth, ddof=1)
+    if var_t <= 0:
+        raise ValueError("Truth has zero variance; slack ratio is undefined.")
+    return float(np.var(slack, ddof=1) / var_t)
+
+
+def pearson_exact(r: float | np.ndarray) -> float | np.ndarray:
+    """Exact, distribution-free Pearson correlation rho_P = 1/sqrt(1 + r)
+    for independent slack S perp T (any finite-variance S)."""
+    r = np.asarray(r, dtype=float)
+    return 1.0 / np.sqrt(1.0 + r)
+
+
+def _halfnormal_cdf(x: np.ndarray, sigma: float) -> np.ndarray:
+    return np.maximum(0.0, np.minimum(1.0, erf(x / (sigma * _SQRT2))))
+
+
+def _spearman_sq(nodes: np.ndarray, weights: np.ndarray,
+                 sigma: float) -> float:
+    """12 * E[F_C(C) F_T(T)] - 3 via 2D Gauss-Hermite (T,N(0,1); S HalfNormal)."""
+    ncdf = 0.5 * (1.0 + erf(nodes / _SQRT2))
+    cgrid = nodes[:, None] + sigma * np.abs(nodes[None, :])
+    fc = (_halfnormal_cdf(cgrid.ravel()[:, None] - nodes[None, :], sigma) @ weights)\
+        .reshape(nodes.size, nodes.size)
+    integrand = fc * ncdf[:, None] * weights[:, None] * weights[None, :]
+    return float(12.0 * integrand.sum() - 3.0)
+
+
+def spearman_exact(r: float, ng: int = 48) -> float:
+    """Machine-precision Spearman rho_S(r) for the canonical non-negative-slack
+    model; validated against theory_results.json (error < 1e-9 for ng=64)."""
+    sigma = np.sqrt(r / (1.0 - 2.0 / np.pi))
+    nodes, weights = np.polynomial.hermite_e.hermegauss(ng)
+    weights = weights / np.sqrt(2.0 * np.pi)
+    return _spearman_sq(nodes, weights, sigma)
+
+
+def spearman_curve(r: np.ndarray, ng: int = 32) -> np.ndarray:
+    return np.array([spearman_exact(float(x), ng) for x in np.asarray(r)])
+
+
+def pearson_dependent(r: float, rho_st: float) -> float:
+    """Exact Pearson with correlated slack (Theorem 2)."""
+    r = float(r)
+    num = 1.0 + rho_st * np.sqrt(max(r, 0.0))
+    den = np.sqrt(max(1.0 + r + 2.0 * rho_st * np.sqrt(max(r, 0.0)), 1e-12))
+    return float(num / den)
+
+
+def effective_ratio(slack: np.ndarray, truth: np.ndarray) -> float:
+    """r_rho = r + 2 rho_ST sqrt(r) estimated from samples."""
+    slack = np.asarray(slack, dtype=float)
+    truth = np.asarray(truth, dtype=float)
+    r = slack_ratio(slack, truth)
+    rho_st = np.corrcoef(slack, truth)[0, 1]
+    return r + 2.0 * rho_st * np.sqrt(max(r, 0.0))
     """r = Var(S)/Var(T) estimated from paired samples of slack and truth."""
     slack = np.asarray(slack, dtype=float)
     truth = np.asarray(truth, dtype=float)

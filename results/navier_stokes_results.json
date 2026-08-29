@@ -1,467 +1,181 @@
 {
-  "domain": "3D_NavierStokes_AMG",
-  "system": "Oseen equations (linearized NS)",
-  "grid_size": 8,
-  "system_size": 1024,
-  "n_systems": 50,
-  "rank_fidelity": [
+  "domain": "3D_NavierStokes_Oseen_AMG",
+  "system": "Oseen (linearised steady Navier-Stokes), cell-centred FV, 2 unknowns/cell",
+  "certificate": "spectral bound by power iteration (25 iters)",
+  "truth": "measured Jacobi smoothing convergence factor (20 sweeps)",
+  "grid_128": [
     {
+      "n": 128,
+      "unknowns": 4194304,
       "nu": 0.0314891164795686,
       "conv_strength": 63.512210106406926,
-      "spectral_bound": 183.4069,
-      "convergence_factor": 1.0,
-      "final_error": 143779.703283,
-      "time_s": 0.02,
-      "n_params": 1024
+      "spectral_bound": 192.94853386594633,
+      "convergence_factor": 0.8185819883361999,
+      "time_assembly": 8.03956413269043,
+      "time_power": 8.41321611404419,
+      "time_jacobi": 9.881968259811401
     },
     {
-      "nu": 0.8471801418819973,
-      "conv_strength": 2.4810409748678097,
-      "spectral_bound": 16.8023,
-      "convergence_factor": 1.0,
-      "final_error": 9.443528,
-      "time_s": 0.01,
-      "n_params": 1024
+      "n": 128,
+      "unknowns": 4194304,
+      "nu": 0.004207053950287936,
+      "conv_strength": 0.017073967431528118,
+      "spectral_bound": 11.624738215990241,
+      "convergence_factor": 0.7494731186982857,
+      "time_assembly": 8.622997522354126,
+      "time_power": 6.448043346405029,
+      "time_jacobi": 7.40246844291687
     },
     {
-      "nu": 0.004207988669606634,
-      "conv_strength": 0.04207053950287936,
-      "spectral_bound": 11.1997,
-      "convergence_factor": 1.0,
-      "final_error": 7.559468,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.0017073967431528116,
-      "conv_strength": 29.154431891537524,
-      "spectral_bound": 83.9085,
-      "convergence_factor": 1.0,
-      "final_error": 137747.023664,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.2537815508265663,
-      "conv_strength": 6.7965780907581514,
-      "spectral_bound": 21.8695,
-      "convergence_factor": 1.0,
-      "final_error": 7451.48821,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
+      "n": 128,
+      "unknowns": 4194304,
       "nu": 0.0012087541473056955,
       "conv_strength": 75.79479953347995,
-      "spectral_bound": 218.1595,
-      "convergence_factor": 1.0,
-      "final_error": 129181.89335,
-      "time_s": 0.01,
-      "n_params": 1024
+      "spectral_bound": 251.37144862130523,
+      "convergence_factor": 0.8162543568838873,
+      "time_assembly": 9.046918153762817,
+      "time_power": 6.68490195274353,
+      "time_jacobi": 8.283095836639404
     },
     {
-      "nu": 2.136832907235874,
-      "conv_strength": 0.07068974950624601,
-      "spectral_bound": 24.2652,
-      "convergence_factor": 0.8589,
-      "final_error": 0.040435,
-      "time_s": 0.01,
-      "n_params": 1024
+      "n": 128,
+      "unknowns": 4194304,
+      "nu": 0.005415244119402536,
+      "conv_strength": 0.16480446427978968,
+      "spectral_bound": 11.628513672454185,
+      "convergence_factor": 0.7499905069347191,
+      "time_assembly": 7.00725793838501,
+      "time_power": 6.1469337940216064,
+      "time_jacobi": 9.225206851959229
     },
     {
-      "nu": 0.005337032762603955,
-      "conv_strength": 0.05415244119402536,
-      "spectral_bound": 11.1516,
-      "convergence_factor": 1.0,
-      "final_error": 10.519924,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.016480446427978968,
-      "conv_strength": 1.2561043700013554,
-      "spectral_bound": 11.1741,
-      "convergence_factor": 1.0,
-      "final_error": 16243.825997,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.053429372612797725,
-      "conv_strength": 0.14618962793704957,
-      "spectral_bound": 11.0582,
-      "convergence_factor": 0.9906,
-      "final_error": 0.524378,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
+      "n": 128,
+      "unknowns": 4194304,
       "nu": 0.2801635158716258,
       "conv_strength": 0.036138942712165265,
-      "spectral_bound": 11.3431,
-      "convergence_factor": 0.8566,
-      "final_error": 0.038813,
-      "time_s": 0.01,
-      "n_params": 1024
+      "spectral_bound": 11.626270287864463,
+      "convergence_factor": 0.7493877594174521,
+      "time_assembly": 8.445242881774902,
+      "time_power": 7.632236957550049,
+      "time_jacobi": 9.439631223678589
     },
     {
-      "nu": 0.014742753159914664,
-      "conv_strength": 0.292043384718141,
-      "spectral_bound": 11.4765,
-      "convergence_factor": 1.0,
-      "final_error": 279.428763,
-      "time_s": 0.01,
-      "n_params": 1024
+      "n": 128,
+      "unknowns": 4194304,
+      "nu": 1.3826232179369853,
+      "conv_strength": 0.06290644294586147,
+      "spectral_bound": 16.225348402616014,
+      "convergence_factor": 0.7495170228599529,
+      "time_assembly": 12.303032398223877,
+      "time_power": 10.410969734191895,
+      "time_jacobi": 9.630479097366333
     },
     {
-      "nu": 0.06672367170464204,
-      "conv_strength": 13.826232179369853,
-      "spectral_bound": 40.2527,
-      "convergence_factor": 1.0,
-      "final_error": 85103.518842,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.006290644294586146,
-      "conv_strength": 1.1400863701127315,
-      "spectral_bound": 11.4924,
-      "convergence_factor": 1.0,
-      "final_error": 30360.99709,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.234238498471129,
-      "conv_strength": 0.015339162591163618,
-      "spectral_bound": 11.207,
-      "convergence_factor": 0.8444,
-      "final_error": 0.027043,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
+      "n": 128,
+      "unknowns": 4194304,
       "nu": 0.2692646910086177,
-      "conv_strength": 0.04809461967501572,
-      "spectral_bound": 11.4268,
-      "convergence_factor": 0.827,
-      "final_error": 0.016801,
-      "time_s": 0.01,
-      "n_params": 1024
+      "conv_strength": 0.04809461967501573,
+      "spectral_bound": 11.625198174109446,
+      "convergence_factor": 0.749387803374685,
+      "time_assembly": 12.269487619400024,
+      "time_power": 8.01328730583191,
+      "time_jacobi": 12.549919366836548
     },
     {
-      "nu": 0.0018205657658407254,
-      "conv_strength": 62.45139574743064,
-      "spectral_bound": 179.8274,
-      "convergence_factor": 1.0,
-      "final_error": 158921.507375,
-      "time_s": 0.01,
-      "n_params": 1024
+      "n": 128,
+      "unknowns": 4194304,
+      "nu": 1.7123375973163968,
+      "conv_strength": 0.1653693718282442,
+      "spectral_bound": 20.375747432251885,
+      "convergence_factor": 0.7492429704489594,
+      "time_assembly": 9.347471952438354,
+      "time_power": 7.9906699657440186,
+      "time_jacobi": 9.493650913238525
     },
     {
-      "nu": 7.286653737491036,
-      "conv_strength": 17.123375973163967,
-      "spectral_bound": 128.7129,
-      "convergence_factor": 1.0,
-      "final_error": 5.264849,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.016536937182824417,
-      "conv_strength": 0.024586032763280048,
-      "spectral_bound": 11.0345,
-      "convergence_factor": 0.8599,
-      "final_error": 0.03862,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.5456725485601474,
-      "conv_strength": 0.5762487216478598,
-      "spectral_bound": 11.5023,
-      "convergence_factor": 0.953,
-      "final_error": 0.278545,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
+      "n": 128,
+      "unknowns": 4194304,
       "nu": 0.003077180271250685,
       "conv_strength": 0.9565499215943818,
-      "spectral_bound": 11.2752,
-      "convergence_factor": 1.0,
-      "final_error": 26787.516297,
-      "time_s": 0.01,
-      "n_params": 1024
+      "spectral_bound": 11.62692622348929,
+      "convergence_factor": 0.7718095228886159,
+      "time_assembly": 8.845010995864868,
+      "time_power": 7.985729455947876,
+      "time_jacobi": 8.351428031921387
     },
     {
-      "nu": 0.0013726318898045866,
-      "conv_strength": 43.37920697490936,
-      "spectral_bound": 124.8312,
-      "convergence_factor": 1.0,
-      "final_error": 147429.574538,
-      "time_s": 0.01,
-      "n_params": 1024
+      "n": 128,
+      "unknowns": 4194304,
+      "nu": 0.44677528179739034,
+      "conv_strength": 0.17654048052495064,
+      "spectral_bound": 11.619693449367723,
+      "convergence_factor": 0.7496309718065254,
+      "time_assembly": 8.166100978851318,
+      "time_power": 7.645133972167969,
+      "time_jacobi": 6.93378472328186
     },
     {
-      "nu": 0.010842262717330157,
-      "conv_strength": 4.467752817973904,
-      "spectral_bound": 12.9451,
-      "convergence_factor": 1.0,
-      "final_error": 93397.055091,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.017654048052495066,
-      "conv_strength": 1.2030178871154662,
-      "spectral_bound": 11.2912,
-      "convergence_factor": 1.0,
-      "final_error": 12656.805896,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.1537592023548175,
-      "conv_strength": 0.05488047000766042,
-      "spectral_bound": 11.3382,
-      "convergence_factor": 0.8822,
-      "final_error": 0.061629,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
+      "n": 128,
+      "unknowns": 4194304,
       "nu": 7.556810141274423,
-      "conv_strength": 12.604664585649452,
-      "spectral_bound": 118.1994,
-      "convergence_factor": 1.0,
-      "final_error": 1.251001,
-      "time_s": 0.0,
-      "n_params": 1024
+      "conv_strength": 12.604664585649456,
+      "spectral_bound": 125.80284269226992,
+      "convergence_factor": 0.760587612787781,
+      "time_assembly": 15.157978057861328,
+      "time_power": 7.713739395141602,
+      "time_jacobi": 8.314450025558472
     },
     {
-      "nu": 5.7279044707996185,
-      "conv_strength": 37.95853142670639,
-      "spectral_bound": 168.3473,
-      "convergence_factor": 1.0,
-      "final_error": 189.27443,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.24637685958997446,
-      "conv_strength": 48.69640941520897,
-      "spectral_bound": 141.9558,
-      "convergence_factor": 1.0,
-      "final_error": 79746.454027,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.0022592797420156944,
-      "conv_strength": 0.060803901902965994,
-      "spectral_bound": 11.5187,
-      "convergence_factor": 1.0,
-      "final_error": 166.795209,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.00151673306880762,
-      "conv_strength": 0.2001342062287997,
-      "spectral_bound": 11.2763,
-      "convergence_factor": 1.0,
-      "final_error": 3690.752409,
-      "time_s": 0.0,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.03586816498627548,
-      "conv_strength": 0.12172958098369964,
-      "spectral_bound": 11.2439,
-      "convergence_factor": 1.0,
-      "final_error": 0.793219,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 2.065142557895924,
-      "conv_strength": 0.2673088310781669,
-      "spectral_bound": 24.3977,
-      "convergence_factor": 0.9107,
-      "final_error": 0.121459,
-      "time_s": 0.0,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.01329652145729951,
-      "conv_strength": 1.4817820606039076,
-      "spectral_bound": 11.2243,
-      "convergence_factor": 1.0,
-      "final_error": 29762.192688,
-      "time_s": 0.0,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.0036618192203924285,
-      "conv_strength": 16.172900811143133,
-      "spectral_bound": 46.6629,
-      "convergence_factor": 1.0,
-      "final_error": 155586.462319,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.001987021538542862,
-      "conv_strength": 88.62326508576248,
-      "spectral_bound": 255.4564,
-      "convergence_factor": 1.0,
-      "final_error": 163592.830457,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 1.2273800987852959,
-      "conv_strength": 0.06235377135673155,
-      "spectral_bound": 14.1953,
-      "convergence_factor": 0.8559,
-      "final_error": 0.036137,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.0010521761868451127,
-      "conv_strength": 18.274508859816006,
-      "spectral_bound": 52.7416,
-      "convergence_factor": 1.0,
-      "final_error": 138162.584279,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.672093005015611,
-      "conv_strength": 8.241925264876443,
-      "spectral_bound": 30.2409,
-      "convergence_factor": 1.0,
-      "final_error": 1078.565948,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 1.2164139351417056,
-      "conv_strength": 0.019777828512462715,
-      "spectral_bound": 13.5612,
-      "convergence_factor": 0.8761,
-      "final_error": 0.055225,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.027155819552829388,
-      "conv_strength": 0.029072088906598435,
-      "spectral_bound": 11.3433,
-      "convergence_factor": 0.856,
-      "final_error": 0.039304,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 2.834090429514773,
-      "conv_strength": 3.113095956122122,
-      "spectral_bound": 41.6082,
-      "convergence_factor": 1.0,
-      "final_error": 0.939598,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.021066486017042193,
-      "conv_strength": 0.017956984225677628,
-      "spectral_bound": 11.2186,
-      "convergence_factor": 0.8358,
-      "final_error": 0.024868,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.01753594952976441,
-      "conv_strength": 0.1998634077852887,
-      "spectral_bound": 11.3584,
-      "convergence_factor": 1.0,
-      "final_error": 73.286131,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.8287522363768153,
-      "conv_strength": 3.550012525851159,
-      "spectral_bound": 19.3555,
-      "convergence_factor": 1.0,
-      "final_error": 18.997445,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 3.538758864779238,
-      "conv_strength": 0.7742116473996242,
-      "spectral_bound": 41.6779,
-      "convergence_factor": 0.8884,
-      "final_error": 0.085979,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.003008686821445843,
-      "conv_strength": 7.128188058401357,
-      "spectral_bound": 20.5503,
-      "convergence_factor": 1.0,
-      "final_error": 124750.338313,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 1.1044350847124682,
-      "conv_strength": 1.7583640270008503,
-      "spectral_bound": 17.1465,
-      "convergence_factor": 1.0,
-      "final_error": 1.7998,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 1.2130221181165155,
-      "conv_strength": 0.9444574254983555,
-      "spectral_bound": 16.1099,
-      "convergence_factor": 0.9623,
-      "final_error": 0.368313,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.12329098365270509,
-      "conv_strength": 0.5130551760589832,
-      "spectral_bound": 11.0276,
-      "convergence_factor": 1.0,
-      "final_error": 10.739491,
-      "time_s": 0.01,
-      "n_params": 1024
-    },
-    {
-      "nu": 0.001263794633808287,
-      "conv_strength": 0.027012557725439066,
-      "spectral_bound": 11.3141,
-      "convergence_factor": 1.0,
-      "final_error": 39.671258,
-      "time_s": 0.01,
-      "n_params": 1024
+      "n": 128,
+      "unknowns": 4194304,
+      "nu": 4.869640941520897,
+      "conv_strength": 0.022592797420156945,
+      "spectral_bound": 56.69894582180585,
+      "convergence_factor": 0.7493292622224779,
+      "time_assembly": 8.091755390167236,
+      "time_power": 8.128483057022095,
+      "time_jacobi": 9.53894829750061
     }
   ],
-  "spearman": {
-    "rho": 0.287235,
-    "pval": 0.043122
+  "grid_256": [
+    {
+      "n": 256,
+      "unknowns": 33554432,
+      "nu": 0.03586816498627548,
+      "conv_strength": 0.12172958098369963,
+      "spectral_bound": 11.629703489949726,
+      "convergence_factor": 0.7495717148874138,
+      "time_assembly": 86.19229674339294,
+      "time_power": 62.99757790565491,
+      "time_jacobi": 99.79963731765747
+    },
+    {
+      "n": 256,
+      "unknowns": 33554432,
+      "nu": 0.14817820606039075,
+      "conv_strength": 0.03661819220392428,
+      "spectral_bound": 11.628280319609736,
+      "convergence_factor": 0.7494739192800629,
+      "time_assembly": 93.68175649642944,
+      "time_power": 68.05660605430603,
+      "time_jacobi": 76.83250379562378
+    },
+    {
+      "n": 256,
+      "unknowns": 33554432,
+      "nu": 1.2273800987852959,
+      "conv_strength": 0.06235377135673155,
+      "spectral_bound": 14.471415699897547,
+      "convergence_factor": 0.7494542465392586,
+      "time_assembly": 78.34734392166138,
+      "time_power": 69.84462356567383,
+      "time_jacobi": 73.32002663612366
+    }
+  ],
+  "spearman_128": {
+    "rho": 0.37762237762237766,
+    "pval": 0.22620604493502663
   },
-  "pearson": {
-    "r": 0.293977,
-    "pval": 0.038248
-  }
+  "slack_ratio_128": 10196843.60772911,
+  "slack_truth_corr_128": 0.8982221750705404
 }
